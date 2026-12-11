@@ -23,7 +23,7 @@ def export_tile(source, target):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.scene.unit_settings.system = 'METRIC'
     bpy.context.scene.unit_settings.scale_length = 1.0
-    bpy.ops.wm.obj_import(filepath=str(source), forward_axis='NEGATIVE_Y', up_axis='Z',
+    bpy.ops.wm.obj_import(filepath=str(source), forward_axis='Y', up_axis='Z',
                           use_split_objects=False, use_split_groups=True)
     objects = list(bpy.context.selected_objects)
     if not objects or any(obj.type != 'MESH' for obj in objects):
@@ -41,7 +41,7 @@ def export_tile(source, target):
     temporary = target.with_name(target.stem + ".tmp.fbx")
     try:
         bpy.ops.export_scene.fbx(filepath=str(temporary), use_selection=True,
-                                 axis_forward='-Y', axis_up='Z',
+                                 axis_forward='Y', axis_up='Z',
                                  apply_unit_scale=True, add_leaf_bones=False,
                                  bake_anim=False, mesh_smooth_type='FACE')
         if not temporary.is_file() or temporary.stat().st_size == 0:

@@ -8,8 +8,8 @@ Az első fejlesztési kör elkészült az Unreal Engine 5.5 / Win64 projekthez. 
 | --- | --- |
 | Python | 10 sikeres teszt. Vetület és magasságrács, lyukas épületkontúr, részleges Overpass-válasz és hibás határ elutasítása, irányított gráf, mintavágás, tartalomalapú csempefrissítés. |
 | Hordozható C++ | 4 sikeres forgatókönyv GCC-vel, szigorú figyelmeztetésekkel. Fuvar és pénz, körözési szint és láthatóság, napszak és időjárási állapot, autó és üzemanyag. |
-| Blender 4.3.2 | A szintetikus manifest négy OBJ-csempéjéből négy FBX jött létre. A mintagráfból egy autós és egy gyalogos útvonal készült. |
-| PowerShell | PowerShell 7.5.4 alatt mind a hét `.ps1` fájl szintaktikai ellenőrzése sikerült. |
+| Blender 4.3.2 | Négy OBJ-csempe FBX-exportja és Blenderbe visszaimportálása sikerült. A csempék tengelyeit és méreteit összehasonlítottuk. A mintagráf egy autós és egy gyalogos útvonalat adott. |
+| PowerShell | PowerShell 7.5.4 alatt mind a hét fájl szintaktikai ellenőrzése sikerült. Linuxon a `SETUP.ps1 -MapsOnly`, a `TEST.ps1 -MapsOnly` és a `GENERATE_WORLD.ps1 -Fixture -ExportFbx` is sikeresen futott. |
 | Unreal | A projekt, az editorimport és a mentésvalidációs automation teszt forrásban áll rendelkezésre. UE build, editorimport, játékbeli teszt és csomagolás nem futott a felhőben. |
 | Adatforrások | Az Overpass és KSH elérés a felhő proxyján 403-at kapott. Valós kerületi térkép, hivatalos határfájl és hiteles DEM még nem került a pipeline-ba. |
 
@@ -42,7 +42,10 @@ PYTHONPATH=Tools python3 -m unittest discover -s Tools/tests -v
 g++ -std=c++20 -Wall -Wextra -Werror -pedantic -I Source/KispestCore/Public \
   Tests/simulation_tests.cpp Source/KispestCore/Private/Simulation.cpp -o /tmp/kispest-simulation
 /tmp/kispest-simulation
+blender -b --factory-startup --python-exit-code 1 --python Tools/tests/blender_roundtrip.py -- Data/generated/fixture
 ```
+
+A Blender-teszthez előbb futtasd le a `GENERATE_WORLD.ps1 -Fixture -Output Data/generated/fixture -ExportFbx` parancsot.
 
 ## Következő konkrét feladatok
 

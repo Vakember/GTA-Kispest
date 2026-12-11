@@ -45,6 +45,7 @@ def import_meshes(directory, entries):
         options.set_editor_property("import_materials", True)
         options.static_mesh_import_data.set_editor_property("combine_meshes", True)
         options.static_mesh_import_data.set_editor_property("auto_generate_collision", False)
+        options.static_mesh_import_data.set_editor_property("convert_scene", False)
         task = unreal.AssetImportTask()
         task.set_editor_property("filename", str(source))
         task.set_editor_property("destination_path", "/Game/Generated/Tiles")

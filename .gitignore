@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.vs/
+*.sln
+.idea/
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+BuildOutput/
+Data/raw/
+Data/generated/
+Content/Generated/
+Content/Maps/KispestSample*
+Content/__ExternalActors__/
+Content/__ExternalObjects__/

@@ -33,6 +33,9 @@ def snapshot():
     way(116, [(-85, 30), (-40, 30), (-40, 76), (-85, 30)], leisure="park")
     way(117, [(-125, -125), (-35, -125), (-35, -85), (-125, -125)], amenity="parking")
     way(118, [(-130, -110), (-130, 110)], railway="rail")
+    way(119, [(-110, 0), (-110, 110), (0, 110), (110, 110), (110, 0),
+              (110, -110), (0, -110), (-110, -110), (-110, 0)],
+        highway="residential", surface="asphalt", oneway="yes")
     poi = {"type": "node", "id": 900, "lon": 19.1456, "lat": 47.4514,
            "tags": {"shop": "bakery", "name": "Mintapékség"}}
     elements.append(poi)

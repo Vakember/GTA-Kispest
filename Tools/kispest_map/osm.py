@@ -180,4 +180,3 @@ def features(indexed, project, warnings):
         for kind in sorted(set(categories(tags)) - {"road", "path", "sidewalk", "building", "rail", "tram"}):
             result.append((f"n{key}", kind, Point(coordinates[key]), tags))
     return coordinates, lines, result
-

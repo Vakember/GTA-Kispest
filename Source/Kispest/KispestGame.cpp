@@ -276,7 +276,7 @@ void AKispestController::ToggleCamera()
 
 bool AKispestController::EnterCar(AKispestCar& Car)
 {
-    if (!Person || GetPawn() != Person || Car.GetController())
+    if (!Person || GetPawn() != Person || Car.GetController() || !Person->GetCharacterMovement()->IsMovingOnGround())
         return false;
     ParkedPersonPosition = Person->GetActorLocation();
     Person->GetCharacterMovement()->StopMovementImmediately();
@@ -412,9 +412,9 @@ void AKispestHud::DrawHUD()
     if (!Mode || !Canvas)
         return;
 
-    const TCHAR* JobText = TEXT("Csomagfelvétel a keleti ponton");
+    const TCHAR* JobText = TEXT("Csomagfelvétel");
     if (Mode->Progress.Delivery == Kispest::Job::CarryingParcel)
-        JobText = TEXT("Csomagleadás a nyugati ponton");
+        JobText = TEXT("Csomagleadás");
     else if (Mode->Progress.Delivery == Kispest::Job::Completed)
         JobText = TEXT("Fuvar teljesítve");
     const auto* Car = Cast<AKispestCar>(GetOwningPawn());
@@ -423,7 +423,21 @@ void AKispestHud::DrawHUD()
         FMath::FloorToInt(FMath::Frac(Mode->Clock.Hour) * 60),
         Mode->Clock.Rain ? TEXT("Eső") : TEXT("Derült"), Mode->Wanted.Level);
     DrawText(State, FLinearColor::White, 25, 22, GEngine->GetMediumFont());
-    DrawText(JobText, FLinearColor::White, 25, 50, GEngine->GetSmallFont());
+    FString Objective = JobText;
+    const APawn* Pawn = GetOwningPawn();
+    if (Pawn && Mode->Progress.Delivery != Kispest::Job::Completed)
+    {
+        const FVector Target = Mode->JobObjective();
+        const double DistanceMetres = FVector::Dist2D(Target, Pawn->GetActorLocation()) / 100;
+        Objective += FString::Printf(TEXT("    %.0f m"), DistanceMetres);
+        const FVector Projected = Project(Target + FVector(0, 0, 100), false);
+        if (Projected.Z > 0 && Projected.X >= 45 && Projected.X < Canvas->ClipX - 45
+            && Projected.Y >= 85 && Projected.Y < Canvas->ClipY - 70)
+        {
+            DrawText(TEXT("◆"), FLinearColor::Yellow, Projected.X, Projected.Y, GEngine->GetMediumFont());
+        }
+    }
+    DrawText(Objective, FLinearColor::White, 25, 50, GEngine->GetSmallFont());
     if (Car)
     {
         const FString Vehicle = FString::Printf(TEXT("%.0f km/h    |    %.1f l"), Car->SpeedKmh(), Car->FuelLitres());

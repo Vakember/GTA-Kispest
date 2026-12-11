@@ -16,6 +16,9 @@ def main():
     download.add_argument("--out", type=Path, required=True)
     download.add_argument("--endpoint", default="https://overpass-api.de/api/interpreter")
     download.add_argument("--contact", required=True, help="Elérhetőség az Overpass User-Agent fejlécében")
+    route_layout = commands.add_parser("layout")
+    route_layout.add_argument("--manifest", type=Path, required=True)
+    route_layout.add_argument("--out", type=Path, required=True)
     compile_map = commands.add_parser("build")
     compile_map.add_argument("--snapshot", type=Path, required=True)
     compile_map.add_argument("--out", type=Path, required=True)
@@ -40,6 +43,11 @@ def main():
             relation = district_relation(project_elements(snapshot))
             write(args.out, payload)
             print(f"OSM Kispest reláció: {relation['id']} | {args.out}")
+            return
+        if args.command == "layout":
+            from .layout import from_path
+            from_path(args.manifest, args.out)
+            print(f"Pályakezdőpontok és útvonalak | {args.out}")
             return
         scope = None
         if args.scope:

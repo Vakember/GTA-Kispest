@@ -68,7 +68,10 @@ public:
     Kispest::WantedState Wanted;
     Kispest::WorldClock Clock;
     bool bUsesOsm = false;
-    bool IsImportedMap() const { return bImported; }
+    FVector JobObjective() const
+    {
+        return Progress.Delivery == Kispest::Job::CarryingParcel ? Dropoff : Pickup;
+    }
     AKispestCar* GetCar() const { return Car; }
 
 private:

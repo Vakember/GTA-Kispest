@@ -1,10 +1,10 @@
-"""Produce tile-local OBJ meshes with upward surfaces and closed building prisms."""
+"""Produce tile-local OBJ meshes with upward surfaces and continuous building walls."""
 import math
 import re
 from collections import defaultdict
 
 from shapely import constrained_delaunay_triangles
-from shapely.geometry import Polygon
+from shapely.geometry import Point, Polygon
 from shapely.geometry.polygon import orient
 
 HEIGHT = re.compile(r"(\d+(?:[.,]\d+)?)\s*(m|ft|')?", re.I)
@@ -15,7 +15,7 @@ def meters(value):
     if not match:
         return None
     number, unit = match.groups()
-    height = float(number.replace(",", ".")) * (0.3048 if unit in {"ft", "'"} else 1)
+    height = float(number.replace(",", ".")) * (0.3048 if (unit or "").lower() in {"ft", "'"} else 1)
     return height if math.isfinite(height) and height > 0 else None
 
 
@@ -80,7 +80,6 @@ class Mesh:
         if thickness:
             for ring in [polygon.exterior, *polygon.interiors]:
                 for start, end in zip(ring.coords, list(ring.coords)[1:]):
-                    from shapely.geometry import Point
                     midpoint = Point((start[0] + end[0]) / 2, (start[1] + end[1]) / 2)
                     if walls is not None and walls.distance(midpoint) > 0.00001:
                         continue
